@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog Platform</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f2f2f2;
+    margin:0;
+}
+header{
+    background:#34495e;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.container{
+    width:80%;
+    margin:auto;
+    margin-top:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    padding:10px 15px;
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:#2980b9;
+}
+.comment{
+    background:#ecf0f1;
+    margin-top:10px;
+    padding:8px;
+    border-radius:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Blog Platform</h1>
+<p>Create • Edit • Delete • Comment</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Create Blog</h2>
+
+<input type="text" id="title" placeholder="Blog Title">
+
+<textarea id="content" rows="5" placeholder="Write your blog here..."></textarea>
+
+<button onclick="addPost()">Publish</button>
+
+</div>
+
+<div id="posts"></div>
+
+</div>
+
+<script>
+
+function addPost(){
+
+let title=document.getElementById("title").value;
+let content=document.getElementById("content").value;
+
+if(title==""){
+alert("Enter title");
+return;
+}
+
+let post=document.createElement("div");
+post.className="card";
+
+post.innerHTML=`
+
+<h2 class="blogTitle">${title}</h2>
+
+<p class="blogContent">${content}</p>
+
+<button onclick="editPost(this)">Edit</button>
+
+<button onclick="deletePost(this)">Delete</button>
+
+<hr>
+
+<input placeholder="Write Comment">
+
+<button onclick="addComment(this)">Comment</button>
+
+<div class="comments"></div>
+
+`;
+
+document.getElementById("posts").prepend(post);
+
+document.getElementById("title").value="";
+document.getElementById("content").value="";
+
+}
+
+function deletePost(btn){
+
+btn.parentElement.remove();
+
+}
+
+function editPost(btn){
+
+let card=btn.parentElement;
+
+let title=card.querySelector(".blogTitle");
+
+let content=card.querySelector(".blogContent");
+
+let newTitle=prompt("Edit Title",title.innerHTML);
+
+let newContent=prompt("Edit Content",content.innerHTML);
+
+if(newTitle!=null) title.innerHTML=newTitle;
+
+if(newContent!=null) content.innerHTML=newContent;
+
+}
+
+function addComment(btn){
+
+let input=btn.previousElementSibling;
+
+if(input.value=="") return;
+
+let comment=document.createElement("div");
+
+comment.className="comment";
+
+comment.innerHTML=input.value;
+
+btn.nextElementSibling.appendChild(comment);
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
